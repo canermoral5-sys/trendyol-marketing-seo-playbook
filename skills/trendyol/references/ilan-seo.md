@@ -78,6 +78,17 @@ bilgiler bulunuyor. Marka dahil medyan uzunluk 61-97 karakter. [G]
 Uzunluk notu: 100 karakter sınırı başlık (ürün adı) alanı içindir; marka ayrı alandır ve Trendyol kartta
 markayı başlığın önüne ekler. Canlı örneklemdeki uzunluklar marka dahil ölçüldü.
 
+**Mevcut (onaylı) ilanda başlık: yeniden yazma değil, ekleme.** [G, 14.12.2026, bir giyim mağazası, satıcı paneli]
+
+- Onaylı üründe başlık kökten yeniden yazılınca panel gönderimi anında "Ürün İsmi Uyumsuzluğu" ile reddetti.
+  Ret otomatikti, onay kuyruğuna girmedi.
+- Geçen kalıp: eski başlık aynen başta kalır, sonuna özellik kelimeleri eklenir. Örnek:
+  "<eski başlık> Kadın Kışlık Bisiklet Yaka Lastikli Bel".
+- Yukarıdaki önerilen kalıp **yeni ilan** içindir. Mevcut ilanda öneri "eski başlık + ek" olarak yazılır;
+  toplam yine 100 karakteri geçmez. Eski başlık model kodunu içeriyorsa kod yerinde kalır, ek ondan sonra gelir.
+- Arada kalan yollar (eski başlıktan kelime silmek, sırayı değiştirmek) denenmedi. Denenecekse önce tek üründe.
+- Başlık renk kartı (içerik) düzeyinde; o kartın bütün bedenlerine yansıdı, beden başına ayrı gönderim gerekmedi.
+
 **Sıra: önce özellik, sonra başlık.** Başlık ürünün özellik alanlarından türetilir; alan boşsa ya da yanlışsa
 önce o düzeltilir. Ürün belgesiyle doğrulanmayan özellik (UV400, polarize, %100 pamuk) başlığa girmez; müşteriye
 sorulur. Deneme (bir aksesuar mağazası, Aralık 2026): yalnız mevcut alanlardan kurulan başlıklar kategori ilk
@@ -91,7 +102,8 @@ Kontrol listesi (her başlık için):
 - [ ] Yalnız ürünün gerçekten taşıdığı özellik; özellik alanlarıyla çelişmiyor.
 - [ ] Satış dili, büyük harf blokları, emoji, başka marka yok.
 - [ ] Mağazadaki başka bir başlıkla birebir aynı değil.
-- [ ] Model kodu sonda; markanın kendi model adı varsa kodun yerine o.
+- [ ] Model kodu sonda; markanın kendi model adı varsa kodun yerine o (yeni ilan).
+- [ ] Onaylı ilansa eski başlık aynen başta, yeni kelimeler sonda; toplam 100 karakteri geçmiyor.
 
 ## Açıklama
 
@@ -191,9 +203,48 @@ Kontrol listesi (her başlık için):
 | Model kodu | Bugün (başlık) | Önerilen başlık | Eklenen kelimeler (kaynağı) | Özellik düzeltmeleri | Açıklama ilk satırı | Not |
 |---|---|---|---|---|---|---|
 
+Onaylı ilanda "Önerilen başlık" sütunu eski başlığın aynısıyla başlar, yeni kelimeler sona eklenir; "Eklenen
+kelimeler" sütunu yalnız eki gösterir (Başlık bölümü, kökten yeni başlık panelde reddediliyor). [G]
+
 Aynı tablo CSV olarak da verilir (toplu güncelleme için). Değişiklik müşteri onayıyla, toplu Excel ya da panel
 üzerinden yapılır; görsel ya da içerik değişen ürün yeniden onaya girer. [R]
 
+Panelden tek tek yapılacaksa [G, 14.12.2026]: bir ilanın başlık, açıklama ve özellik değişikliği hazırlanır,
+**tek gönderimde** onaya gider; o ürünün formu ertesi günkü kontrole kadar yeniden gönderilmez, müşteriye de bu
+süre içinde ürüne dokunmaması söylenir. Başlık ve özellik dakikalar içinde, açıklama ertesi gün kontrol edilir.
+Adımlar ve sebebi aşağıda, "Panelden güncelleme".
+
 Ölçüm: değişiklik tarihi brief'e yazılır; 2 ve 4 hafta sonra aynı ürünlerin görüntülenme, ziyaret, satış ve
 değerlendirme sayısı, değişiklik öncesi aynı uzunlukta dönemle karşılaştırılır. Kampanya ve reklam değişikliği
-aynı döneme denk geldiyse sonuç "karışık" diye yazılır.
+aynı döneme denk geldiyse sonuç "karışık" diye yazılır. Açıklama ertesi gün yansıdıysa onun tarihi ayrı yazılır.
+
+## Panelden güncelleme
+
+Satıcı panelinde tek ilanın başlık, açıklama ve özelliğini elle değiştirmek. [G, 14.12.2026, bir giyim
+mağazasında 13 ilan; panel adları o günkü hâliyle, değişebilir.] Her değişiklik kullanıcının (ve müşterinin)
+onayıyla.
+
+**Adımlar:**
+
+1. Ürün Listesi'nde Barkod alanıyla ara.
+2. Satırdaki "Detaya Git": Ürün Detay sayfası yeni sekmede açılır; yalnız gerçek tıklamayla açıldı.
+3. Ürün Adı alanı başlıktır. Açıklamada "Html Göster" ile HTML olarak düzenlenir. Özellikler açılır listelerdir.
+4. Bütün değişiklikler bitince bir kez "Onaya Gönder".
+5. Dikkat: sayfanın altında "Arşivle ve Sil" düğmesi var.
+6. Sonuç: "Ürün Giriş ve Güncelleme Geçmişi" > "Ürün Güncelleme" sekmesi (onaylandı ya da ret ve sebebi).
+
+**Tek gönderim kuralının sebebi:**
+
+- "Onaya Gönder" formdaki **bütün** alanları (ad, açıklama, özellik, görsel) yeniden gönderiyor, yalnız
+  değişeni değil.
+- Form onaylanan değişikliği dakikalarca, açıklamada daha uzun süre göstermiyor; eski değer formda duruyor.
+- Bu arada aynı ürüne ikinci bir gönderim, formdaki eski değeri geri yazıyor ve onaylanmış değişikliği geri alıyor.
+- Kural: her ilan tek gönderimde; gönderimden sonra o ürünün formu yeniden gönderilmez, müşteri de aynı süre
+  dokunmaz. Eksik kalan bir alan ertesi günkü kontrolden sonra, form güncel değeri gösterdiğinde gönderilir.
+
+**Yansıma süresi:**
+
+- Başlık ve özellik değişikliği "Onaylandı" olunca dakikalar içinde ürün sayfasına yansıdı.
+- Açıklama "Onaylandı" görünse de aynı gün ürün sayfasında da formda da görünmedi; bildirim "24 saat içinde
+  kontrol edilecek" diyor. Açıklama ertesi gün ürün sayfasında kontrol edilir; görünmüyorsa yeniden göndermeden
+  önce güncelleme geçmişine bakılır.

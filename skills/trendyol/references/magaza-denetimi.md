@@ -19,6 +19,8 @@ Kaynak etiketleri: [R] Trendyol resmi (Akademi, developers, Trendyol PDF'i), [M]
 | Ticari seviye | Raporlar | [R] |
 | Reklam | Reklam Yönetimi + Reklam Raporları | [R] Bitişten sonraki 7 günün sonucuna bak |
 | Stok | Ürün Listesi | [G] Satış raporundaki stok sütunu eski olabilir |
+| Tek ürünün başlık, açıklama, özellik formu | Ürün Listesi > Barkod ile ara > Detaya Git | [G] Altta "Arşivle ve Sil" var; düzenleme kuralları `ilan-seo.md` "Panelden güncelleme" |
+| İçerik güncellemesinin sonucu (onay, ret sebebi) | Ürün Giriş ve Güncelleme Geçmişi > Ürün Güncelleme | [G] |
 | Promosyonlar, Yıldızlı Ürün Etiketleri | Promosyon & Fiyat | [R] |
 
 Panel menü adları değişebilir; bulamazsan kullanıcıya ekran görüntüsü sor, tahmin etme.

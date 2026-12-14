@@ -2,7 +2,7 @@
 name: trendyol
 description: "Trendyol seller growth for client stores: first-day store audit (stock, ads, search visibility, listing quality, seller score), listing SEO (title, description, attributes, variants, keyword research from Trendyol's own search), product image sets within Trendyol's listing rules (cover, feature panels, size chart, colors, package), Trendyol ads (product ads, store ads, break-even ROAS from commission, service fee, shipping and tax, weekly read) and the promotion calendar. Use whenever the user works on a Trendyol store or mentions 'Trendyol mağazası,' 'Trendyol SEO,' 'Trendyol başlık,' 'ürün başlığı,' 'ürün açıklaması,' 'özellik alanları,' 'Trendyol görseli,' 'ürün görseli,' 'Trendyol reklamı,' 'ürün reklamı,' 'mağaza reklamı,' 'reklam getirisi,' 'Trendyol kampanya,' 'Flaş Ürün,' 'Efsane Günler,' 'satıcı puanı,' 'ticari seviye,' 'komisyon,' 'buybox,' 'Trendyol'da görünmüyoruz,' 'Trendyol satışları düştü,' or 'mağaza denetimi.' For Meta ads that send traffic to Trendyol use the Meta ads skills for the Meta side; for ad copy at scale use ad-creative."
 metadata:
-  version: 1.0.0
+  version: 1.1.0
 ---
 
 # Trendyol
@@ -20,7 +20,7 @@ Bilgi `references/` içinde. Bu dosya sırayı ve kuralları tutar.
 | Dosya | Ne zaman |
 |---|---|
 | `references/magaza-denetimi.md` | Yeni müşteri, "satışlar düştü", "neden görünmüyoruz" |
-| `references/ilan-seo.md` | Başlık, açıklama, özellik, varyant, kelime, soru-cevap, yorum |
+| `references/ilan-seo.md` | Başlık, açıklama, özellik, varyant, kelime, soru-cevap, yorum, panelden güncelleme |
 | `references/gorsel.md` | Görsel kuralları, set sırası, kategori setleri, üretim yolu |
 | `references/reklam-kampanya.md` | Reklam türleri, başa baş hesap, haftalık okuma, promosyonlar, takvim, ücretler |
 | `references/canli-orneklem.md` | Bir aramanın ilk sayfasını ölçme kodu ve son ölçüm |
@@ -83,7 +83,8 @@ Ayrıntı ve formüller `ilan-seo.md`. Sıra:
 3. **Başlık özellik alanlarından türetilir:** kim için + ürün tipi + ayırt edici özellik (malzeme, form, kesim,
    içerik) + kullanım ya da sezon + renk ya da ölçü/adet; model kodu sona. Marka ayrı alandır, başlığa yazılmaz
    (Trendyol kartta önüne ekler). En fazla 100 karakter. Fiyat, kampanya, kargo, iade, iletişim bilgisi yok.
-   Belgelenmemiş özellik (UV400, %100 pamuk) yazılmaz.
+   Belgelenmemiş özellik (UV400, %100 pamuk) yazılmaz. Bu kalıp yeni ilan içindir: onaylı ilanda kökten yeni
+   başlık panelde "Ürün İsmi Uyumsuzluğu" ile reddedildi; eski başlık aynen başta kalır, kelimeler sona eklenir.
 4. **Varyant:** aynı modelin renk ve bedenleri aynı model koduyla gruplanır. Renk Trendyol'da yine ayrı kart açar,
    beden aynı kartta kalır. Model kodu onaydan sonra değişmez; yanlış gruplanmış ürünü yeniden açmak yorum kaybı
    riski taşır, yorumların kartlar arasında paylaşıldığı ürün sayfasında doğrulanmadan önerilmez.
@@ -93,7 +94,9 @@ Ayrıntı ve formüller `ilan-seo.md`. Sıra:
 
 Çıktı tablosu: `Model kodu | Bugün | Önerilen | Eklenen kelimeler | Özellik düzeltmeleri | Not`. Toplu güncelleme
 için aynı tablo CSV olarak da verilir. İlk tur ilk 20 ürün; 2 ve 4 hafta sonra ölçülür (görüntülenme, ziyaret,
-satış, değerlendirme).
+satış, değerlendirme). Panelden elle güncellemede her ilan tek gönderimde onaya gider ve o ürünün formu ertesi
+güne kadar yeniden gönderilmez (ikinci gönderim değişikliği geri alıyor); açıklama ertesi gün kontrol edilir
+(`ilan-seo.md` "Panelden güncelleme").
 
 ## 3. Görsel seti
 

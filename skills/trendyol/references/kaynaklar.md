@@ -84,6 +84,7 @@ Akademi sayfa numaraları adrese göre yönleniyor (ör. detay/41 → detay/sati
 | 7 aramanın ilk 24 ürünü, reklam yoğunluğu, başlık/görsel/özellik ölçüleri | `canli-orneklem.md` (11.12.2026, oturumsuz) |
 | Takviye ve güneş gözlüğünde ilk sıradaki ilanların bütün görselleri (yazılı panel kullanımı) | 11.12.2026, oturumsuz, ekran görüntüsüyle |
 | Mağaza denetimleri | `vakalar.md` (Aralık 2026) |
+| Satıcı panelinden içerik güncelleme: onaylı ilanda başlık reddi ("Ürün İsmi Uyumsuzluğu"), "Onaya Gönder" davranışı, başlık / özellik / açıklama yansıma süresi, panel adımları | `ilan-seo.md` Başlık, Çıktı, "Panelden güncelleme" (14.12.2026, bir giyim mağazasında 13 ilan, satıcı paneli oturumla) |
 
 ## Açık sorular (bir sonraki doğrulamada)
 
@@ -94,3 +95,7 @@ Akademi sayfa numaraları adrese göre yönleniyor (ör. detay/41 → detay/sati
 - Başarılı Satıcı rozetinin güncel koşulları.
 - Yorumların renk kartları arasında paylaşılıp paylaşılmadığı.
 - 2027 kampanya takvimi.
+- Onaylı ilanda başlığın ne kadarı değişince "Ürün İsmi Uyumsuzluğu" reddi geliyor (14.12.2026'da yalnız kökten
+  yeniden yazma ve sona ekleme denendi). Akademi'de karşılığı henüz aranmadı.
+- Panelden gönderilen açıklama değişikliğinin ürün sayfasına yansıma süresi (14.12.2026 gönderimleri ertesi gün
+  kontrol edilecek).
