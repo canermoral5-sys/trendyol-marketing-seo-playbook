@@ -11,10 +11,30 @@ yöntemini ve son ölçümün sonuçlarını tutar. Sonuçlar eskir: üç aydan 
 - Her kartın ürün sayfasından: başlık uzunluğu (marka dahil), görsel sayısı, doldurulmuş özellik alanı sayısı,
   değerlendirme sayısı, satıcı puanı, kartta ve sayfada görünen promosyonlar.
 - Müşterinin kendi ilanları aynı ölçülerle yan yana konur.
-- Sonuç kişiselleştirilmiş ve A/B testli olabilir: tarih, saat ve "oturumsuz" notu her tabloya yazılır.
-- Az ve yavaş: bir oturumda en çok ~10 arama. Toplu veri toplama yapılmaz; Trendyol'un kullanım koşullarına uy.
-- Sayfadan otomatik okuma kodu (kullanıyorsan) `olcum-kodu-ozel.md` dosyasındadır; o dosya yoksa ölçüm elle
-  yapılır.
+- Sonuç kişiselleştirilmiş: Trendyol Tech'e göre sıralama kullanıcının beden tercihini, satın alma geçmişini,
+  cihazı ve saati kullanıyor. [R] Tarih, saat ve "oturumsuz" notu her tabloya yazılır; tek oturumun sırası
+  genellenmez, karar birden çok sorgunun ortak eğilimiyle verilir.
+- Az ve yavaş: bir oturumda en çok ~10 arama, sayfa sayfa, insan hızında. trendyol.com'un robots.txt'si arama
+  sonuçlarını (`?q=`), diğer satıcılar ve fiyat geçmişi sayfalarını tarayıcı botlarına kapatıyor (17.12.2026'da
+  okundu): tarama botu, zamanlanmış toplu çekim ve bot engelini aşan araç kurulmaz. Trendyol'un kullanım
+  koşullarına uy.
+- Sayfadan okuma kodu (kullanıyorsan) `olcum-kodu-ozel.md` dosyasındadır; yalnız açık sayfada, elle açılan
+  aramada çalışır. O dosya yoksa ölçüm elle yapılır.
+- İlan görselinin adresindeki tarih (ör. `.../20261210/...` biçimindeki klasör) çoğu zaman ilanın yüklendiği günü
+  gösteriyor; rakibin ilanının ne kadar yeni olduğunu anlamak için ipucu, kesin bilgi değil. [G, Aralık 2026]
+
+## Üçüncü taraf araçlar: ne zaman güvenilir
+
+| Araç türü | Örnekler (Aralık 2026) | Veri kaynağı | Karar |
+|---|---|---|---|
+| Resmi eklenti ve API | Trendyol Claude/ChatGPT eklentisi, satıcı API'si, açık kaynak salt okunur MCP'ler | Satıcının kendi hesabı | Tercih edilen yol; yalnız okuma yetkisi |
+| Barındırılan API hizmetleri | API anahtarını kendi sunucusunda tutan MCP ve paneller | Satıcı API'si, anahtar üçüncü tarafta | Önerilmez: sözleşme m.4.2.3'e göre sorumluluk satıcıda |
+| Rakip satış ve ciro tahmini | Chrome eklentileri ve web panelleri | Kazıma + tahmin; yöntem açıklanmıyor | Rakam "tahmin" diye bile aktarılmaz; yalnız yön |
+| "Trendyol kelime hacmi" | Kelime araçları | Kaynaksız ya da yapay zekâ tahmini | Hacim değil; resmi hacim için mağaza reklamı kelime ekranı |
+| Otomatik fiyatlama / repricer | Açık kaynak ve ücretli | Rakip fiyatı kazıma, bot engelini aşma | Kurulmaz; resmi yol panelin Otomatik Fiyatlandırma > Buybox Kuralları |
+| Kesinti kontrolü | Hakediş/kesinti denetim araçları | Satıcı API'si ya da Excel | Fikir yararlı (çift kargo, desi sapması, yanlış komisyon); kontrol panel dökümüyle de yapılır |
+
+Kaynak: piyasa taraması, 17.12.2026 ([3]). Belirli bir ürünü önermek için değil, türü tanımak için.
 
 ## Son ölçüm: 11.12.2026, oturumsuz
 
